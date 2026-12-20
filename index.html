@@ -10,17 +10,17 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Akari — Portfolio">
   <meta property="og:description" content="Akari 的个人作品集，收录海报设计、视觉识别与摄影作品。">
-  <meta property="og:image" content="https://akari17.github.io/share.jpg">
+  <meta property="og:image" content="https://akari17.github.io/share.jpg?v=cat-2">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="900">
   <meta name="twitter:card" content="summary_large_image">
   <title>Akari — Portfolio</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="preload" href="./archivo-expanded-black.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="./base.css">
-  <link rel="stylesheet" href="./cover.css">
+  <link rel="stylesheet" href="./base.css?v=cat-2">
+  <link rel="stylesheet" href="./cover.css?v=cat-2">
   <link rel="stylesheet" href="./pages.css">
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=cat-2"></script>
 </head>
 <body data-route="home">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -30,10 +30,84 @@
       <span data-name>akari</span>
     </a>
     <nav class="site-nav" aria-label="主导航" lang="en">
-      <a href="#home" aria-current="page">HOME</a>
-      <a href="#about">ABOUT ME</a>
-      <a href="#works">WORKS</a>
-      <a href="#contact">CONTACT ME</a>
+      <div class="nav-pair">
+        <a href="#home" aria-current="page">HOME</a>
+        <a href="#about">ABOUT ME</a>
+      </div>
+      <div class="mascot">
+        <!-- cat:start -->
+<svg class="cat" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 272" role="img" lang="zh-CN" aria-label="坐着的黑猫，眼睛跟随指针" fill="#0a090b" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 外轮廓像剪下来的纸边。只换道具和姿势，四个页面共用同一张脸。 -->
+  <g class="pose pose-home">
+    <g fill="none" stroke="#fff6e5">
+      <path stroke-width="26" d="M204 246C240 256 283 248 286 216S251 181 259 155Q262 145 272 144"/>
+      <path stroke="#0a090b" stroke-width="21.5" d="M204 246C240 256 283 248 286 216S251 181 259 155Q262 145 272 144"/>
+    </g>
+    <path d="M129 121C128 157 118 169 99 202Q82 233 97 249C102 255 116 256 137 256L201 256Q234 258 231 232C228 210 213 192 201 172Q190 155 189 123Z" stroke="#fff6e5" stroke-width="2.4"/>
+    <path d="M124 204Q121 226 127 242C111 258 121 268 138 267Q151 267 153 258L156 212M168 213L170 257C170 267 188 269 198 266C211 262 205 249 197 244Q196 238 195 203" stroke="#fff6e5" stroke-width="2.25"/>
+    <path d="M129 265Q127 261 130 257M139 267Q137 263 139 259M185 267Q183 262 185 258M195 266Q194 263 194 259" stroke="#fff6e5" stroke-width="1.85" fill="none"/>
+    <g fill="#fff6e5" transform="translate(-12 -12)">
+      <path d="M48 86C45 103 41 108 25 111C41 113 44 117 46 135C49 118 53 114 69 113C54 109 50 104 48 86Z"/>
+      <path d="M70 74Q69 85 60 87Q69 88 70 99Q72 89 80 88Q72 85 70 74Z"/>
+    </g>
+  </g>
+  <g class="pose pose-small" display="none">
+    <path d="M130 120Q130 144 114 171Q105 185 104 197Q163 200 216 197Q215 182 202 162Q190 143 190 121Z" stroke="#fff6e5" stroke-width="4"/>
+  </g>
+  <!-- 细长耳朵和不完全对称的眼白保留手绘感。 -->
+  <g class="cat-face">
+    <path class="fur" stroke-width="2.5" stroke="#fff6e5" d="M98 92C95 68 103 36 113 13C119-1 123 5 128 14Q142 39 148 59Q161 57 172 59C179 39 188 18 196 8Q202 0 206 11C216 39 224 65 222 93Q226 107 220 118C211 137 185 146 159 145C130 146 108 137 99 121Q93 109 98 92Z"/>
+    <g fill="none" stroke="#fff6e5" class="whiskers" stroke-width="2.5">
+      <path d="M102 109Q83 104 69 105M102 115Q85 115 65 120M106 121Q88 125 74 134"/>
+      <path d="M218 108Q236 101 249 101M219 114Q236 112 255 117M216 120Q236 123 246 131"/>
+    </g>
+    <g fill="#fffdf6">
+      <path d="M107 98C106 84 115 74 128 74C140 73 151 82 151 98C152 112 145 121 131 121C115 121 108 113 107 98Z"/>
+      <path d="M168 97C168 82 175 73 187 73C202 72 211 84 211 98C211 111 204 120 189 120C175 120 168 111 168 97Z"/>
+      <path d="M156 118Q161 116 165 118C166 121 162 122 160 122Q155 121 156 118Z"/>
+    </g>
+    <ellipse class="pupil" cx="129" cy="98" rx="6.8" ry="11.1" data-x="129" data-y="98" data-travel="10.8"/>
+    <ellipse class="pupil" cx="189.5" cy="97" rx="6.9" ry="11.2" data-x="189.5" data-y="97" data-travel="10.7"/>
+  </g>
+  <!-- 朱红领巾贯穿四个姿势。 -->
+  <g class="neckerchief" fill="#ff593b" stroke="#0a090b" stroke-width="2">
+    <path d="M129 149Q98 136 78 148Q96 164 121 160Q94 160 86 184Q111 182 129 158Z"/>
+    <path d="M128 139Q159 148 190 138L194 154L154 180L124 156Z"/>
+    <path d="M115 145Q118 137 128 141L133 147L129 159Q123 163 116 156Z"/>
+    <path fill="#fff6e5" stroke="none" d="M158 150Q158 156 151 158Q156 158 157 165Q159 159 165 158Q159 156 158 150Z"/>
+  </g>
+  <!-- 歪头托腮和铅笔画的问号。 -->
+  <g class="pose pose-about" display="none">
+    <g fill="none" stroke="#ff6748" stroke-width="8">
+      <path d="M223 30C222 10 251 9 253 25C255 41 234 40 236 57"/>
+      <path d="M237 71l.5 1.5" stroke-width="9"/>
+    </g>
+    <path d="M193 162Q196 154 182 144C170 136 171 127 179 125Q182 114 192 118C198 111 207 116 211 125Q225 148 214 182Q211 197 199 197L181 197Q171 192 175 177Q178 166 193 162Z" stroke="#fff6e5" stroke-width="4"/>
+    <path d="M178 126Q184 125 187 132M192 118L197 126" fill="none" stroke="#fff6e5" stroke-width="3.6"/>
+  </g>
+  <!-- 屏幕后探出脑袋，电脑盖上复用站点的星形标志。 -->
+  <g class="pose pose-works" display="none">
+    <path d="M80 179C70 177 66 163 79 158Q83 144 95 149L108 166L108 183ZM211 172L222 148Q235 146 238 157Q252 162 244 176L233 184Z" stroke="#fff6e5" stroke-width="4"/>
+    <path d="M95 192L85 138Q84 130 92 130L226 130Q234 130 233 138L223 192Z" fill="#baa8ff" stroke="#0a090b" stroke-width="4"/>
+    <path d="M72 189H246Q251 190 247 195Q244 200 235 200H82Q71 200 69 194Q67 189 72 189Z" fill="#e4dbff" stroke="#0a090b" stroke-width="3"/>
+    <path d="M159 148V174M146 161H172M150 152L168 170M150 170L168 152" stroke="#17141d" stroke-width="5" stroke-linecap="butt"/>
+    <path d="M68 128L55 119M66 142L50 144M246 125L257 112" fill="none" stroke="#ff6545" stroke-width="5.6"/>
+  </g>
+  <!-- 复古电话听筒，听筒下面露出卷线。 -->
+  <g class="pose pose-contact" display="none">
+    <path d="M224 167Q220 175 236 181C263 194 260 171 247 180C226 195 253 206 262 187" fill="none" stroke="#ff6649" stroke-width="5.5"/>
+    <path d="M193 63L207 52Q216 46 224 56C249 83 254 121 238 157Q234 167 225 167L204 163Q194 161 197 150L203 130Q205 125 211 125L220 126Q225 106 215 88L208 92Q202 96 197 88L190 75Q186 68 193 63Z" fill="#ff6547" stroke="#100d0f" stroke-width="4"/>
+    <path d="M238 131Q253 126 249 111Q247 105 243 104C240 95 232 96 228 99Q216 96 212 109C206 120 209 131 218 135Q220 149 205 171Q195 188 210 197Q229 201 237 175C240 161 242 144 238 131Z" stroke="#fff6e5" stroke-width="4"/>
+    <path d="M228 99L225 111M243 104L239 116" stroke="#fff6e5" stroke-width="3.5" fill="none"/>
+    <path d="M240 48Q252 55 254 69M249 32Q271 45 272 68" stroke="#fff6e5" fill="none" stroke-width="5.5"/>
+  </g>
+</svg>
+<!-- cat:end -->
+      </div>
+      <div class="nav-pair">
+        <a href="#works">WORKS</a>
+        <a href="#contact">CONTACT ME</a>
+      </div>
     </nav>
     <button class="sound" aria-pressed="false" type="button" lang="en">
       <span class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -44,119 +118,6 @@
   <main id="main" tabindex="-1">
     <section class="cover" aria-labelledby="cover-title" lang="en">
       <h1 class="cover-title display" id="cover-title" aria-label="portfolio">por<span>t</span>folio</h1>
-      <div class="hero-art">
-        <svg class="cat" role="img" aria-label="眼睛会跟随指针的黑猫" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" fill="#171515">
-  <title>戴铃铛的黑猫</title>
-  <defs>
-    <!-- 两档网点像套色丝印，保留大块纯色。 -->
-    <pattern id="cat-ink" width="11" height="11" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.7"/><circle cx="7.5" cy="7.5" r="1.7"/>
-    </pattern>
-    <pattern id="cat-fleck" width="71" height="53" patternUnits="userSpaceOnUse" fill="#f9efdc">
-      <path d="M3 11l6-4-4 5zm18 33 4-2-3 4zm38-17 4-1-2 3zM43 4l1-3 1 3z"/>
-      <circle cx="34" cy="22" r="1.4"/><circle cx="8" cy="31" r=".9"/>
-      <circle cx="26" cy="8" r=".9"/><circle cx="49" cy="46" r="1.2"/>
-    </pattern>
-    <path id="cat-cut" d="M124 367Q73 259 68 149Q66 117 80 114
-      C104 105 223 151 309 211Q354 187 400 182L373 158
-      Q416 159 441 177Q451 152 482 140L472 169Q511 160 560 168
-      C594 126 689 33 748 16Q767 11 777 31Q826 136 831 284
-      Q868 329 889 392L867 378Q886 408 892 457L879 448
-      Q889 490 916 512L889 510Q892 535 925 565L877 559
-      Q887 587 902 594L853 599Q816 640 769 662
-      L793 693Q830 715 861 762L842 758
-      Q906 818 925 885L908 878Q935 917 944 950
-      L868 954 851 951 769 962 697 961 650 966 543 967 533 971
-      421 969 355 978 298 976 267 982 225 979 119 985
-      Q133 943 163 906L144 912Q166 854 239 803L208 810Q244 768 299 747
-      L294 728Q220 710 171 659L140 661 154 640Q126 641 98 629
-      Q118 614 124 588L88 596Q107 569 110 537L88 550
-      Q101 506 98 471L86 483Q93 418 124 367Z"/>
-  </defs>
-
-  <!-- 剪纸外缘连贯地绕过猫耳和肩膀。 -->
-  <use href="#cat-cut" stroke="#fff2d9" stroke-width="19" stroke-linejoin="round"/>
-  <use href="#cat-cut"/>
-  <use href="#cat-cut" fill="url(#cat-fleck)" opacity=".27"/>
-
-  <!-- 耳窝和交错的细毛 -->
-  <g fill="#ff5a35">
-    <path d="M135 320Q97 212 103 155Q183 171 261 232L218 258 224 238 199 270 179 256 189 278 165 299 138 243Z"/>
-    <path d="M610 176Q684 92 746 60Q791 156 786 247L757 219 749 169 734 208 704 191 711 162 692 183 659 183 676 161 635 181Z"/>
-  </g>
-  <g fill="url(#cat-ink)">
-    <path d="M135 320Q96 211 103 155Q154 180 161 241L143 251Z"/>
-    <path d="M610 176Q684 92 746 60Q704 107 679 154L645 179Z"/>
-  </g>
-  <g fill="#fff2d9">
-    <path d="M119 272Q125 323 138 346L162 300 151 309 161 286 140 307Z
-      M160 324L177 264 179 282 194 268Z
-      M755 244L743 194 756 209 760 198 775 253Z
-      M727 228L723 196 710 205 702 184 698 206Z"/>
-    <path d="M214 310Q236 274 313 248Q253 274 214 310ZM205 300Q237 262 270 255Z
-      M578 204Q623 194 659 213Q607 204 578 204ZM669 206L706 214 683 204Z"/>
-  </g>
-
-  <!-- 眼白、瞳孔和反光均使用画布绝对坐标。 -->
-  <g fill="#fff4dc">
-    <circle cx="340" cy="448" r="135"/>
-    <circle cx="635" cy="392" r="135"/>
-  </g>
-  <g class="pupil" data-x="340" data-y="448" data-travel="47">
-    <circle cx="340" cy="448" r="85"/>
-    <circle cx="312" cy="413" r="20" fill="#fff9ed"/>
-    <circle cx="342" cy="392" r="7" fill="#fff9ed"/>
-  </g>
-  <g class="pupil" data-x="635" data-y="392" data-travel="47">
-    <circle cx="635" cy="392" r="85"/>
-    <circle cx="607" cy="357" r="20" fill="#fff9ed"/>
-    <circle cx="637" cy="336" r="7" fill="#fff9ed"/>
-  </g>
-
-  <!-- 鼻尖、笑纹和胡须 -->
-  <path d="M518 565L523 591C506 634 463 629 451 609M523 591C551 622 592 611 596 581"
-    stroke="#fff2d9" stroke-width="10" stroke-linecap="round" fill="none"/>
-  <path d="M472 549C448 531 488 525 510 521S572 508 556 534L529 572Q522 580 512 574Z" fill="#ff5a35"/>
-  <path d="M483 540Q500 531 519 531Q507 539 483 540Z" fill="#fff2d9"/>
-  <g fill="#fff2d9">
-    <path d="M250 586Q137 538 8 548Q23 539 61 537Q168 534 250 586Z
-      M232 618Q128 604 18 651Q21 644 38 637Q143 592 232 618Z
-      M265 642Q174 673 91 746Q93 734 118 716Q192 656 265 642Z"/>
-    <path d="M751 491Q841 411 977 387Q971 395 945 401Q830 431 751 491Z
-      M771 521Q857 475 992 491Q984 495 964 496Q843 493 771 521Z
-      M741 551Q847 536 982 598Q967 601 942 591Q827 550 741 551Z"/>
-    <circle cx="388" cy="620" r="5"/><circle cx="355" cy="641" r="5.5"/><circle cx="397" cy="650" r="5"/>
-    <circle cx="659" cy="568" r="5.5"/><circle cx="689" cy="541" r="5"/><circle cx="699" cy="573" r="5"/>
-  </g>
-
-  <!-- 项圈下缘与铃铛 -->
-  <path d="M314 738Q534 781 757 668L792 721Q627 856 317 803Z" fill="#ff5730"/>
-  <path d="M315 779Q549 838 776 697L792 721Q627 856 317 803Z" fill="url(#cat-ink)"/>
-  <path d="M321 750Q433 769 532 746L461 768Q369 772 321 750Z" fill="#fff2d9"/>
-  <path d="M350 769L363 808M710 696L732 757" stroke="#171515" stroke-width="11"/>
-  <g stroke="#171515" stroke-width="12">
-    <path d="M539 766C532 725 600 714 607 758L615 799L547 812Z" fill="#fff2d9"/>
-    <path d="M563 783L559 763Q556 746 576 748L588 753 593 778Z"/>
-    <circle cx="591" cy="854" r="88" fill="#fff2d9"/>
-    <path d="M505 861Q592 861 672 826" fill="none"/>
-  </g>
-  <path d="M519 897Q616 964 668 828Q680 913 613 931Q556 948 519 897Z" fill="url(#cat-ink)"/>
-  <circle cx="597" cy="886" r="21"/>
-  <path d="M590 899L601 942 620 938 604 894ZM526 834Q535 800 569 794Q543 809 526 834Z"/>
-  <!-- 胸前几笔刀痕 -->
-  <g fill="#fff2d9">
-    <path d="M189 927Q234 846 281 831Q237 865 189 927ZM226 902L265 846 264 862 278 854Z
-      M329 839L378 911 374 882 416 919 356 840 358 860Z
-      M725 791L711 889 732 854 727 896 761 803 736 837Z
-      M782 760Q839 783 866 850L823 799 831 821Z
-      M853 842L882 876 870 853Z"/>
-  </g>
-</svg>
-        <svg class="glints" viewBox="0 0 108 114" aria-hidden="true">
-          <path d="M48 5C47 42 41 55 10 61c32 1 40 14 43 49 2-37 10-45 42-50C60 57 54 44 48 5Z"/>
-          <path d="M88 0c-1 15-4 19-17 22 14 1 17 5 18 20 1-15 5-19 18-21C94 20 90 14 88 0Z"/>
-        </svg>
-      </div>
       <a href="#about" class="sticker" aria-label="About me · Visual designer in Shanghai">
         <svg viewBox="0 0 200 200" aria-hidden="true">
           <defs>

@@ -1,66 +1,125 @@
-// 将屏幕坐标转成 SVG 坐标。指针只有方向和距离会影响瞳孔，不会带动整张脸。
-export function bindGaze(cat) {
-  const pupils = Array.from(cat.querySelectorAll('.pupil'), el => ({
-    el, x: Number(el.dataset.x), y: Number(el.dataset.y), travel: Number(el.dataset.travel),
-    dx: 0, dy: 0, tx: 0, ty: 0,
-  }))
+// 同一组眼睛只做一次逆变换。以父节点为基准，避免把瞳孔自身的位移算进去。
+export function bindGaze(cats) {
+  const faces = Array.from(cats, svg => {
+    const groups = new Map()
+    for (const el of svg.querySelectorAll('.pupil[data-x][data-y][data-travel]')) {
+      if (!(+el.dataset.travel > 0)) continue
+      const parent = el.parentElement
+      if (!groups.has(parent)) groups.set(parent, [])
+      groups.get(parent).push({
+        el, x: +el.dataset.x, y: +el.dataset.y, travel: +el.dataset.travel,
+        dx: 0, dy: 0, tx: 0, ty: 0,
+      })
+    }
+    return { svg, groups }
+  })
+  if (!faces.length) return
+
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
-  const cover = cat.closest('.cover')
+  const active = []
+  let pointer = null
+  let dirty = false
   let frame = 0
   let previousTime = 0
   let resetTimer
 
+  function aim() {
+    active.length = 0
+    for (const { svg, groups } of faces) {
+      const box = svg.getBoundingClientRect()
+      if (!box.width || !box.height || box.bottom <= 0 || box.right <= 0 ||
+          box.top >= window.innerHeight || box.left >= window.innerWidth) continue
+      if (svg.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) === false) continue
+
+      for (const [parent, eyes] of groups) {
+        const matrix = pointer && parent.getScreenCTM()
+        if (matrix && matrix.a * matrix.d === matrix.b * matrix.c) continue
+        const point = matrix && pointer.matrixTransform(matrix.inverse())
+        for (const eye of eyes) {
+          const dx = point ? point.x - eye.x : 0
+          const dy = point ? point.y - eye.y : 0
+          // 以活动半径为尺度，在不同大小的画布上都能近处缓动、远处限幅。
+          const scale = eye.travel / Math.hypot(6.8 * eye.travel, dx, dy)
+          eye.tx = dx * scale
+          eye.ty = dy * scale
+          active.push(eye)
+        }
+      }
+    }
+  }
+
   function animate(time) {
+    // 一帧只读一次布局，后续缓动帧复用目标位置。
+    if (dirty) {
+      aim()
+      dirty = false
+    }
     const elapsed = previousTime ? Math.min(time - previousTime, 80) : 16
     const ease = reducedMotion.matches ? 1 : 1 - Math.exp(-elapsed / 52)
     let moving = false
-    for (const eye of pupils) {
+    for (const eye of active) {
+      if (eye.dx === eye.tx && eye.dy === eye.ty) continue
       eye.dx += (eye.tx - eye.dx) * ease
       eye.dy += (eye.ty - eye.dy) * ease
-      if (Math.hypot(eye.tx - eye.dx, eye.ty - eye.dy) < .1) {
+      if (Math.hypot(eye.tx - eye.dx, eye.ty - eye.dy) <= eye.travel * .002) {
         eye.dx = eye.tx
         eye.dy = eye.ty
       } else moving = true
-      eye.el.setAttribute('transform', `translate(${eye.dx.toFixed(2)} ${eye.dy.toFixed(2)})`)
+      eye.el.setAttribute('transform', `translate(${eye.dx.toFixed(3)} ${eye.dy.toFixed(3)})`)
     }
-    // 到达目标后停止绘制，静止时不需要持续运行动画。
     previousTime = moving ? time : 0
     frame = moving ? requestAnimationFrame(animate) : 0
   }
 
-  function look(event) {
-    clearTimeout(resetTimer)
-    const matrix = event && !cover.hidden && cat.getScreenCTM()
-    const point = matrix && new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse())
-    for (const eye of pupils) {
-      const dx = point ? point.x - eye.x : 0
-      const dy = point ? point.y - eye.y : 0
-      // 近处放缓，远处平滑趋近眼白的安全边界。
-      const scale = eye.travel / Math.hypot(320, dx, dy)
-      eye.tx = dx * scale
-      eye.ty = dy * scale
-    }
+  function refresh() {
+    dirty = true
     frame ||= requestAnimationFrame(animate)
   }
-  const follow = event => { if (event.isPrimary && !cover.hidden) look(event) }
-  const reset = () => look(null)
+  function follow(event) {
+    if (!event.isPrimary) return
+    clearTimeout(resetTimer)
+    pointer = new DOMPoint(event.clientX, event.clientY)
+    refresh()
+  }
+  function reset() {
+    clearTimeout(resetTimer)
+    pointer = null
+    refresh()
+  }
+
   window.addEventListener('pointermove', follow, { passive: true })
   window.addEventListener('pointerdown', follow, { passive: true })
   window.addEventListener('pointerup', event => {
-    if (event.pointerType === 'touch') resetTimer = setTimeout(reset, 950)
+    if (event.isPrimary && event.pointerType === 'touch') resetTimer = setTimeout(reset, 950)
   })
   document.documentElement.addEventListener('pointerleave', event => {
     if (event.pointerType !== 'touch') reset()
   })
   window.addEventListener('pointercancel', reset)
   window.addEventListener('blur', reset)
-  window.addEventListener('hashchange', reset)
-  window.addEventListener('resize', reset)
+
+  // 切换页面只刷新几何位置，保留鼠标位置，等路由更新 DOM 后再测量。
+  window.addEventListener('hashchange', refresh)
+  window.addEventListener('resize', refresh)
+  window.addEventListener('scroll', refresh, { passive: true })
+  const sizes = new ResizeObserver(refresh)
+  for (const { svg } of faces) sizes.observe(svg)
 }
 
 import { bindSound } from './sound.js'
 import { profile, works } from './content.js'
 import { aboutPage, contactPage, worksPage, projectPage } from './pages.js'
+
+const cat = document.querySelector('.cat')
+const poses = {
+  home: '坐着的黑猫', about: '托腮思考的黑猫',
+  works: '在电脑前工作的黑猫', contact: '打电话的黑猫',
+}
+// 首页的全身坐姿与内页的半身像共用导航中的插画。
+function setPose(route) {
+  cat.setAttribute('viewBox', route === 'home' ? '0 0 320 272' : '30 0 260 204')
+  cat.setAttribute('aria-label', poses[route] + '，眼睛跟随指针')
+}
 
 const main = document.querySelector('main')
 const cover = document.querySelector('.cover')
@@ -106,6 +165,7 @@ function render(focus = true) {
   const route = Object.hasOwn(pages, key) ? key : 'home'
   const project = route === 'works' && works.find(work => work.id === id)
   document.body.dataset.route = route
+  setPose(route)
   document.title = (project?.name || titles[route]) + ' — ' + profile.name
   for (const link of links) {
     if (link.hash === '#' + route) link.setAttribute('aria-current', 'page')
@@ -129,7 +189,7 @@ function render(focus = true) {
   previousProject = project?.id
 }
 setupCover()
-bindGaze(document.querySelector('.cat'))
+bindGaze([cat])
 bindSound(document.querySelector('.sound'))
 document.querySelector('.skip-link').addEventListener('click', event => {
   event.preventDefault()
