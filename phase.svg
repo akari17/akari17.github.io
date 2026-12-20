@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <title>PHASE</title>
+  <rect width="1200" height="900" fill="#ff552d"/>
+
+  <!-- 字母逐个勾勒，避免外部字体和字距差异。 -->
+  <g transform="translate(76 40) skewX(-13)" fill="#10100e" fill-rule="evenodd">
+    <path d="M0 0H138Q217 0 217 70Q217 139 141 139H78V189H0Z
+             M78 49V90H113Q139 90 139 69Q139 49 113 49Z"/>
+    <path d="M225 0H303V65H362V0H440V189H362V121H303V189H225Z"/>
+    <path d="M446 189L508 0H632L694 189H609L602 159H534L527 189Z
+             M568 36L546 111H590Z"/>
+    <path d="M910 60H832Q831 40 799 40Q770 40 770 54
+             C770 80 915 46 915 129Q915 193 798 193Q685 193 684 126H764
+             Q765 148 800 148Q834 148 834 133C834 107 688 142 688 60
+             Q688 -4 800 -4Q907 -4 910 60Z"/>
+    <path d="M924 0H1093V49H1001V70H1085V117H1001V140H1093V189H924Z"/>
+  </g>
+
+  <!-- 公共倾斜轴上的偏心椭圆，内环逐渐向左上收紧。 -->
+  <g transform="translate(636 842) rotate(-21)" fill="#10100e">
+    <ellipse rx="703" ry="546"/>
+    <ellipse cx="-11" cy="-9" rx="653" ry="505" fill="#fff6e3"/>
+    <ellipse cx="-28" cy="-18" rx="604" ry="464"/>
+    <ellipse cx="-50" cy="-29" rx="556" ry="424" fill="#fff6e3"/>
+    <ellipse cx="-76" cy="-41" rx="509" ry="385"/>
+    <ellipse cx="-104" cy="-55" rx="463" ry="347" fill="#fff6e3"/>
+    <ellipse cx="-133" cy="-70" rx="418" ry="310"/>
+    <ellipse cx="-162" cy="-87" rx="374" ry="274" fill="#fff6e3"/>
+    <ellipse cx="-189" cy="-105" rx="331" ry="239"/>
+    <ellipse cx="-213" cy="-124" rx="289" ry="205" fill="#fff6e3"/>
+    <ellipse cx="-232" cy="-144" rx="248" ry="172"/>
+    <ellipse cx="-245" cy="-163" rx="208" ry="140" fill="#fff6e3"/>
+    <ellipse cx="-251" cy="-181" rx="169" ry="109"/>
+    <ellipse cx="-250" cy="-196" rx="131" ry="79" fill="#fff6e3"/>
+    <ellipse cx="-243" cy="-206" rx="94" ry="50"/>
+  </g>
+</svg>

@@ -1,0 +1,152 @@
+/* 封面按整张海报定位，页眉页脚始终给中间的图形留出空间。 */
+[data-route="home"] .site-header,
+[data-route="home"] .site-footer {position: absolute; width: 100%; left: 0}
+[data-route="home"] .site-header {top: 0}
+[data-route="home"] .site-footer {bottom: 0; pointer-events: none}
+.cover {
+  width: 100%;
+  height: max(100svh, 620px);
+  position: relative;
+  overflow: clip;
+  container-type: size;
+  user-select: none;
+}
+.cover-title {
+  font-size: min(17.4cqw, 31.3cqh);
+  position: absolute;
+  top: 15.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--purple);
+  letter-spacing: -.039em;
+  padding-right: .039em;
+  line-height: 1;
+  white-space: nowrap;
+  background: linear-gradient(#bcacff 10%, #a593f0 42%, #7864b7 84%, #6c5aa7 98%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+/* 给 r、t 和 f 的横画留出窄缝，避免粗字在小屏粘连。 */
+.cover-title span {margin-inline: .055em .025em}
+.hero-art {
+  position: absolute;
+  width: min(56cqh, 47cqw);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 55.4%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.cat {width: 100%; height: 100%}
+.glints {position: absolute; width: 16%; top: 22%; left: -13%; fill: var(--paper); transform: rotate(-12deg)}
+.sticker {
+  position: absolute;
+  display: block;
+  left: calc(50% - min(29cqw, 48cqh));
+  top: 63%;
+  width: min(12.8cqw, 19.5cqh);
+  transform: translate(-50%, -50%) rotate(-14deg);
+  transition: transform .4s cubic-bezier(.18,.71,.14,1.39);
+  color: #211e1d;
+  border-radius: 50%;
+}
+.sticker:hover, .sticker:focus-visible {transform: translate(-50%, -50%) rotate(6deg) scale(1.045)}
+.sticker svg {width: 100%; overflow: visible}
+.sticker-shape {fill: var(--orange)}
+.sticker text {font: 900 17px Arial, sans-serif; letter-spacing: .07em; stroke: currentColor; stroke-width: .65}
+.sticker .sticker-end {font-size: 19px; letter-spacing: .135em}
+.signature {
+  position: absolute;
+  left: calc(50% + min(29.5cqw, 49cqh));
+  top: 62%;
+  font: 600 min(3.8cqw, 6.2cqh)/1 var(--hand);
+  white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(-9deg);
+}
+.signature svg {
+  width: 4.58em;
+  margin-top: -.04em;
+  transform: translateX(-6%);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cover-button {
+  position: absolute;
+  left: 50%;
+  bottom: max(4cqh, 26px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.cover-button svg {transition: transform .38s}
+.cover-button:hover svg {transform: rotate(90deg)}
+/* 小屏按实际封面宽高排版，避免横向设备的浏览器工具栏改变图层关系。 */
+@container (aspect-ratio > 18/10) {
+  .cover-title {top: 14%}
+}
+@container (aspect-ratio <= 6/5) {
+  .cover-title {top: 19%}
+  .hero-art {width: min(53cqh, 53cqw); top: 54%}
+  .sticker {width: 15.8cqw; left: 17%; top: 60%}
+  .signature {font-size: 4.4cqw; left: 83%; top: 58%}
+}
+@container (aspect-ratio < 9/10) {
+  .cover-title {top: 21%}
+  .hero-art {width: 57cqw; top: calc(21% + 38cqw)}
+  .sticker {width: 17cqw; left: 16%; top: 62%}
+  .signature {font-size: 4.7cqw; left: 83%; top: 59%}
+}
+@media (max-width: 760px) {
+  .cover {height: max(100svh, 640px)}
+  .cover-title {top: max(143px, 21%)}
+  .hero-art {top: 52%; width: min(47cqh, 56cqw)}
+  .sticker {left: 14%; top: 63%; width: 19cqw}
+  .signature {left: 83%; top: 60%; font-size: 4.8cqw}
+  .cover-button {bottom: 78px}
+}
+/* 竖屏把签名排到小猫下方，用箭头指向作品入口。 */
+@container (aspect-ratio <= 7/10) {
+  .cover-title {
+    top: max(143px, 22cqh);
+    font-size: 17.8cqw;
+  }
+  .hero-art {
+    --start: calc(max(143px, 22cqh) + 10cqw);
+    width: min(79cqw, 62cqh - var(--start));
+    top: var(--start);
+    transform: translateX(-50%);
+  }
+  .sticker {width: min(15cqh, 26cqw); top: 65%; left: 19%}
+  .signature {font-size: min(7.8cqw, 4.2cqh); top: 70%; left: 73%}
+  .glints {width: 15%; top: 13%; left: -7%}
+  .cover-button {bottom: max(76px, 11.5%)}
+}
+@container (aspect-ratio <= 7/10) and (height < 780px) {
+  .signature {top: 69.8%; font-size: 3.65cqh}
+}
+/* 手机横屏恢复单行导航，给海报和底部入口留出空间。 */
+@media (min-width: 600px) and (max-height: 540px) and (orientation: landscape) {
+  [data-route="home"] .site-header {
+    min-height: 60px;
+    padding-block: 0;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-rows: 1fr;
+  }
+  [data-route="home"] .site-nav {grid-area: auto; gap: 2px}
+  [data-route="home"] .site-nav a {padding: 0 12px; min-height: 34px}
+  [data-route="home"] .site-footer {min-height: 62px}
+  .cover {height: max(100svh, 380px)}
+  .cover-title {top: 15%; font-size: min(17.4cqw, 30cqh)}
+  .hero-art {top: 54%; width: 50cqh}
+  .sticker {width: 21cqh; top: 63%; left: calc(50% - 48cqh)}
+  .signature {font-size: 6.2cqh; top: 61%; left: calc(50% + 48cqh)}
+  .cover-button {bottom: 12px; min-height: 40px; padding: 10px 22px; font-size: .875rem}
+}
+@media (min-width: 600px) and (max-width: 700px) and (max-height: 540px) {
+  [data-route="home"] .site-nav a {font-size: .75rem; padding-inline: 9px}
+  [data-route="home"] .logotype {font-size: 1.15rem}
+  [data-route="home"] .sound {font-size: .75rem}
+}
